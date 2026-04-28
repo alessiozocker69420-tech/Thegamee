@@ -1,186 +1,476 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sussy Niggers🗿</title>
 
-  <style>
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background:#0b0f14;
-      color:#fff;
-    }
+<style>
 
-    header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:15px 25px;
-      background:#0f1620;
-      border-bottom:1px solid #1f2a38;
-    }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-    .logo{
-      font-size:22px;
-      font-weight:bold;
-      color:#4caf50;
-    }
+body{
+background:#0f0f0f;
+color:white;
+font-family:Arial;
+}
 
-    .search{
-      padding:10px 15px;
-      border-radius:20px;
-      border:none;
-      background:#1a2330;
-      color:white;
-      width:220px;
-    }
+/* ===================== */
+/* PIN SCREEN            */
+/* ===================== */
 
-    .categories{
-      display:flex;
-      gap:12px;
-      padding:15px 20px;
-      justify-content:center;
-    }
+#pinScreen{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#0f0f0f;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:9999;
+}
 
-    .cat{
-      padding:8px 18px;
-      border-radius:12px;
-      border:1px solid #4caf50;
-      cursor:pointer;
-      transition:0.2s;
-    }
+#pinScreen h2{
+font-size:22px;
+margin-bottom:8px;
+color:#ff6b6b;
+letter-spacing:2px;
+}
 
-    .cat:hover{
-      background:#4caf50;
-      color:black;
-    }
+#pinScreen p{
+font-size:13px;
+color:#888;
+margin-bottom:30px;
+}
 
-    .container{
-      padding:20px;
-    }
+.pin-dots{
+display:flex;
+gap:14px;
+margin-bottom:30px;
+}
 
-    .top-bar{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-    }
+.dot{
+width:18px;height:18px;
+border-radius:50%;
+border:2px solid #ff6b6b;
+background:transparent;
+transition:background 0.15s;
+}
 
-    .top-bar h2{
-      margin:0;
-    }
+.dot.filled{
+background:#ff6b6b;
+}
 
-    select{
-      padding:8px;
-      border-radius:6px;
-      border:none;
-      background:#1a2330;
-      color:white;
-    }
+.pin-grid{
+display:grid;
+grid-template-columns:repeat(3,80px);
+gap:12px;
+}
 
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
-      gap:15px;
-      margin-top:20px;
-    }
+.pin-btn{
+height:60px;
+background:#1a1a1a;
+border:1px solid #333;
+color:white;
+font-size:22px;
+border-radius:10px;
+cursor:pointer;
+transition:0.15s;
+}
 
-    .card{
-      background:#121a24;
-      border-radius:14px;
-      overflow:hidden;
-      transition:0.2s;
-      cursor:pointer;
-      border:1px solid #1f2a38;
-    }
+.pin-btn:hover{
+background:#2a2a2a;
+border-color:#ff6b6b;
+}
 
-    .card:hover{
-      transform:translateY(-5px) scale(1.03);
-      border-color:#4caf50;
-    }
+.pin-btn:active{
+transform:scale(0.94);
+}
 
-    .card img{
-      width:100%;
-      height:120px;
-      object-fit:cover;
-    }
+.pin-btn.del{
+font-size:16px;
+color:#ff6b6b;
+}
 
-    .card-title{
-      padding:10px;
-      font-size:14px;
-    }
+#pinError{
+margin-top:18px;
+color:#ff4444;
+font-size:14px;
+min-height:20px;
+}
 
-  </style>
+/* SHAKE ANIMATION */
+@keyframes shake{
+0%{transform:translateX(0)}
+20%{transform:translateX(-8px)}
+40%{transform:translateX(8px)}
+60%{transform:translateX(-6px)}
+80%{transform:translateX(6px)}
+100%{transform:translateX(0)}
+}
+
+.shake{
+animation:shake 0.4s ease;
+}
+
+/* ===================== */
+/* MAIN CONTENT          */
+/* ===================== */
+
+#mainContent{
+display:none;
+}
+
+/* HEADER */
+
+.header{
+background:#1a1a1a;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:#ff6b6b;
+font-size:24px;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+background:linear-gradient(135deg,#ff6b6b,#ff8787);
+padding:40px;
+text-align:center;
+}
+
+/* MAIN */
+
+.main-wrapper{
+padding:20px;
+max-width:1200px;
+margin:auto;
+}
+
+/* GRID */
+
+.games-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:20px;
+}
+
+/* GAME CARD */
+
+.game-card{
+background:#1a1a1a;
+padding:15px;
+border-radius:10px;
+border:1px solid #333;
+cursor:pointer;
+transition:0.3s;
+}
+
+.game-card:hover{
+transform:translateY(-5px);
+border-color:#ff6b6b;
+}
+
+/* GAME IMAGE */
+
+.game-image{
+width:100%;
+height:140px;
+object-fit:cover;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+/* BUTTON */
+
+.play-btn{
+margin-top:10px;
+width:100%;
+padding:10px;
+background:#ff6b6b;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+}
+
+.modal-content{
+width:90%;
+height:90%;
+margin:auto;
+margin-top:2%;
+position:relative;
+}
+
+.close-btn{
+position:absolute;
+right:10px;
+top:10px;
+background:red;
+border:none;
+color:white;
+padding:10px;
+cursor:pointer;
+}
+
+</style>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">GameHub</div>
-  <input class="search" placeholder="Search games...">
-</header>
+<!-- ===================== -->
+<!-- PIN SCREEN            -->
+<!-- ===================== -->
 
-<div class="categories">
-  <div class="cat" onclick="showCategory('all')">Alle</div>
-  <div class="cat" onclick="showCategory('car')">Auto</div>
-  <div class="cat" onclick="showCategory('action')">Action</div>
-</div>
+<div id="pinScreen">
+  <h2>🔒 GESPERRT</h2>
+  <p>Gib den 5-stelligen Code ein</p>
 
-<div class="container">
-  <div class="top-bar">
-    <h2 id="title">Alle Games</h2>
-    <select id="sort">
-      <option value="name">Name</option>
-      <option value="new">Neu</option>
-    </select>
+  <div class="pin-dots" id="pinDots">
+    <div class="dot" id="d0"></div>
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+    <div class="dot" id="d4"></div>
   </div>
 
-  <div class="grid" id="games"></div>
+  <div class="pin-grid">
+    <button class="pin-btn" onclick="pinPress('1')">1</button>
+    <button class="pin-btn" onclick="pinPress('2')">2</button>
+    <button class="pin-btn" onclick="pinPress('3')">3</button>
+    <button class="pin-btn" onclick="pinPress('4')">4</button>
+    <button class="pin-btn" onclick="pinPress('5')">5</button>
+    <button class="pin-btn" onclick="pinPress('6')">6</button>
+    <button class="pin-btn" onclick="pinPress('7')">7</button>
+    <button class="pin-btn" onclick="pinPress('8')">8</button>
+    <button class="pin-btn" onclick="pinPress('9')">9</button>
+    <button class="pin-btn del" onclick="pinDel()">⌫</button>
+    <button class="pin-btn" onclick="pinPress('0')">0</button>
+    <button class="pin-btn del" onclick="pinClear()">C</button>
+  </div>
+
+  <div id="pinError"></div>
+</div>
+
+<!-- ===================== -->
+<!-- MAIN CONTENT          -->
+<!-- ===================== -->
+
+<div id="mainContent">
+
+  <header class="header">
+    <div class="logo">marlon ist super sussy🫣🫣</div>
+  </header>
+
+  <section class="hero">
+    <h1>Willkommen zu The sus videos</h1>
+  </section>
+
+  <div class="main-wrapper">
+    <div id="gamesContainer" class="games-grid"></div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="gameModal" class="modal">
+    <div class="modal-content">
+      <button id="closeGame" class="close-btn">X</button>
+      <div id="gameDetail" style="width:100%;height:100%;"></div>
+    </div>
+  </div>
+
 </div>
 
 <script>
-  const games = [
-    { name: "Dead Strike", category: "action", img: "https://via.placeholder.com/300x150", date: 3 },
-    { name: "Car Drift", category: "car", img: "https://via.placeholder.com/300x150", date: 1 },
-    { name: "Zombie Run", category: "action", img: "https://via.placeholder.com/300x150", date: 2 },
-    { name: "Dead Strike", img: "https://via.placeholder.com/300x150", date: 3 },
-    { name: "Car Drift", img: "https://via.placeholder.com/300x150", date: 1 },
-    { name: "Zombie Run", img: "https://via.placeholder.com/300x150", date: 2 }
-  ];
 
-  const container = document.getElementById("games");
+// =====================
+// PIN LOGIK
+// =====================
 
-  function render(list) {
-    container.innerHTML = "";
-    list.forEach(g => {
-      container.innerHTML += `
-        <div class="card">
-          <img src="${g.img}">
-          <div class="card-title">${g.name}</div>
-        </div>
-      `;
-    });
+const CORRECT_PIN = "12345"; // <-- HIER deinen Code ändern
+let currentPin = "";
+
+function pinPress(num){
+  if(currentPin.length >= 5) return;
+  currentPin += num;
+  updateDots();
+  if(currentPin.length === 5){
+    setTimeout(checkPin, 150);
   }
+}
 
-  document.getElementById("sort").addEventListener("change", e => {
-    let sorted = [...games];
+function pinDel(){
+  currentPin = currentPin.slice(0,-1);
+  updateDots();
+  document.getElementById("pinError").textContent = "";
+}
 
-    if (e.target.value === "name") {
-      sorted.sort((a, b) => a.name.localeCompare(b.name));
-    } else {
-      sorted.sort((a, b) => a.date - b.date);
-    }
+function pinClear(){
+  currentPin = "";
+  updateDots();
+  document.getElementById("pinError").textContent = "";
+}
 
-    render(sorted);
+function updateDots(){
+  for(let i=0;i<5;i++){
+    document.getElementById("d"+i).classList.toggle("filled", i < currentPin.length);
+  }
+}
+
+function checkPin(){
+  if(currentPin === CORRECT_PIN){
+    document.getElementById("pinScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  } else {
+    document.getElementById("pinError").textContent = "❌ Falscher Code!";
+    document.getElementById("pinDots").classList.add("shake");
+    setTimeout(()=>{
+      document.getElementById("pinDots").classList.remove("shake");
+    }, 400);
+    currentPin = "";
+    updateDots();
+  }
+}
+
+// Tastatur-Support
+document.addEventListener("keydown", e => {
+  if(e.key >= "0" && e.key <= "9") pinPress(e.key);
+  if(e.key === "Backspace") pinDel();
+  if(e.key === "Escape") pinClear();
+});
+
+// =====================
+// SPIELE LISTE
+// =====================
+
+const games = [
+
+{
+  title: "Sus Video nicht gucken privates",
+  category: "sussy",
+  url: "https://www.youtube.com/embed/7Qwq9R3rQic?si=FD5dj7AqQzDm1YCF",
+  image: "https://raw.githubusercontent.com/shipnigmoaxnugget-beep/Thejohanneshub/refs/heads/main/mediasrc/IMG_0423.gif"
+},
+ 
+{
+title:"sussy haha",
+category:"sussy",
+url:"https://www.youtube.com/embed/XM6QTyWo820?si=QXqA-H0PqaHCXlq4",
+image:"https://tenor.com/de-AT/view/ayo-sus-gif-27096256.gif",
+},
+
+{
+title:"Traffic Racer 2",
+category:"sussy",
+url:"https://cdn.htmlgames.com/TrafficRacer2/",
+image:"https://www.aktionspiele.de/uploaded/game/screenshot/trafficracer2800480.webp"
+},
+
+{
+title:"SpacePinball",
+category:"sussy",
+url:"https://cdn.htmlgames.com/SpacePinball/",
+image:"https://cdn.aptoide.com/imgs/1/b/1/1b1fa0c0dad30873323f0b001fc6e68e_icon.png?w=128"
+},
+
+{
+title:"Higher or Lower",
+category:"sussy",
+url:"https://cdn.htmlgames.com/HigherOrLower/",
+image:"https://www.denkspiele.com/uploaded/game/screenshot/higherorLower800480.webp"
+},
+ 
+{
+title:"City Sniper",
+category:"sussy",
+url:"https://cdn.htmlgames.com/CitySniper/",
+image:"https://www.sellmyapp.com/wp-content/uploads/featured_image63417aad1a69e.png"
+},
+
+{
+title:"Thief Puzzle",
+category:"sussy",
+url:"https://play.famobi.com/thief-puzzle",
+image:"/cache/data/image/game/thief-puzzle-f200x200.webp"
+},
+
+{
+title:"geometry dash",
+category:"sussy",
+url:"https://gdbrowser.com",
+image:"/cache/data/image/game/thief-puzzle-f200x200.webp"
+},
+
+{  
+title:"GalaxyShooter",
+category:"racing",
+url:"https://cdn.htmlgames.com/GalaxyShooter/",
+image:"/cache/data/image/game/thief-puzzle-f200x200.webp"
+}
+
+];
+
+// =====================
+// GAME START
+// =====================
+
+function openGame(url){
+  const modal = document.getElementById("gameModal");
+  const detail = document.getElementById("gameDetail");
+  detail.innerHTML = `<iframe src="${url}" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>`;
+  modal.style.display = "block";
+}
+
+document.getElementById("closeGame").onclick = () => {
+  document.getElementById("gameModal").style.display = "none";
+  document.getElementById("gameDetail").innerHTML = "";
+};
+
+// =====================
+// SPIELE LADEN
+// =====================
+
+function loadGames(){
+  const container = document.getElementById("gamesContainer");
+  container.innerHTML = "";
+  games.forEach(game => {
+    const div = document.createElement("div");
+    div.className = "game-card";
+    div.innerHTML = `
+      <img src="${game.image}" class="game-image">
+      <h3>${game.title}</h3>
+      <button class="play-btn">Spielen</button>
+    `;
+    div.onclick = () => openGame(game.url);
+    container.appendChild(div);
   });
+}
 
-  function showCategory(cat) {
-    const filtered = games.filter(g => g.category === cat);
-    render(filtered);
-  }
+document.addEventListener("DOMContentLoaded", loadGames);
 
-  render(games);
 </script>
 
 </body>
